@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ROUSSET Maël — Graphisme & Audiovisuel, Grenoble">
+  <title>ROUSSET Maël</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════
+       HUD FIXE
+  ══════════════════════════════════════ -->
+  <div class="hud">
+    <a href="#top" class="hud-item hud-tl" id="btn-accueil">Accueil</a>
+    <a href="#about" class="hud-item hud-tr">À propos</a>
+    <span class="hud-item hud-ml" id="day-display"></span>
+    <span class="hud-item hud-mr" id="clock-display"></span>
+    <button class="hud-item hud-bl" id="email-btn" type="button">
+      Email<span class="copied-msg" id="copied-msg">Copié</span>
+    </button>
+    <a href="assets/CV%20Maël%20ROUSSET.pdf" target="_blank" rel="noopener noreferrer" class="hud-item hud-br" aria-label="Ouvrir mon CV dans un nouvel onglet (PDF)">CV ↗</a>
+  </div>
+
+  <!-- Curseur personnalisé -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-preview" id="cursor-preview">
+    <img src="" alt="" id="cursor-preview-img">
+  </div>
+
+  <!-- ══════════════════════════════════════
+       PAGE PRINCIPALE
+  ══════════════════════════════════════ -->
+  <main id="top">
+
+    <!-- ─── HERO ─── -->
+    <section class="hero">
+
+      <!-- Logo & Nom en haut au centre -->
+      <header class="hero-brand">
+<!--        <figure class="logo-wrap" id="logo-wrap">-->
+<!--          <img-->
+<!--            src=""-->
+<!--            alt="Logo ROUSSET Maël"-->
+<!--            class="logo-img"-->
+<!--            onerror="document.getElementById('logo-wrap').classList.add('no-image')"-->
+<!--          >-->
+<!--          <span class="logo-placeholder" aria-hidden="true">+ logo.png</span>-->
+<!--        </figure>-->
+        <p class="hero-name">ROUSSET Maël</p>
+      </header>
+
+      <!-- Menu vertical centré -->
+      <nav class="main-menu" aria-label="Navigation principale">
+        <button class="menu-item" type="button" data-modal="projects"
+          data-preview="assets/gallery/preview-projets.jpg">
+          <span class="menu-label">PROJETS</span>
+        </button>
+        <button class="menu-item" type="button" data-modal="gallery"
+          data-preview="assets/gallery/preview-galerie.jpg">
+          <span class="menu-label">GALERIE</span>
+        </button>
+        <button class="menu-item" type="button" data-modal="contact"
+          data-preview="">
+          <span class="menu-label">CONTACT</span>
+        </button>
+        <button class="menu-item" type="button" data-modal="social"
+          data-preview="">
+          <span class="menu-label">SOCIAL</span>
+        </button>
+      </nav>
+
+      <!-- Signature (optionnelle) -->
+<!--      <figure class="signature-wrap" id="sig-wrap">-->
+<!--        <img-->
+<!--          src="assets/signature.png"-->
+<!--          alt="Signature ROUSSET Maël"-->
+<!--          class="signature-img"-->
+<!--          onerror="document.getElementById('sig-wrap').classList.add('no-image')"-->
+<!--        >-->
+<!--      </figure>-->
+
+    </section>
+
+    <!-- ─── ABOUT ─── -->
+    <section class="about-section" id="about">
+      <div class="about-grid">
+
+        <div class="about-col">
+          <h2 class="col-title">Information</h2>
+          <address class="info-contact">
+            ROUSSET Maël<br>
+            <a href="mailto:maelrousset04@gmail.com">maelrousset04@gmail.com</a><br>
+            Grenoble, France
+          </address>
+          <p class="info-bio">
+            <!-- ✏️ BIO — Remplacer ce texte -->
+            Bonjour, je m'appelle Maël Rousset.
+            Je suis en deuxieme années de BUT MMI
+            (Métier du Multimédia et de l'Internet) avec l'option Création Graphique.
+            <br>Je suis actuellement à la recherche d'un stage de 10 à 13 semaines ajustables
+            du <strong>25 janvier au 25 avril 2027</strong>.
+            <br>N'hésitez pas à me contacter par mail !
+          </p>
+        </div>
+
+        <div class="about-col">
+          <h2 class="col-title">Logiciels</h2>
+          <ul class="plain-list">
+            <li>Photoshop</li>
+            <li>Illustrator</li>
+            <li>Indesign</li>
+            <li>Blender</li>
+            <li>DaVinci Resolve</li>
+            <li>Premiere Pro</li>
+            <li>After Effects</li>
+            <li>Figma</li>
+            <li>Suite Office</li>
+          </ul>
+        </div>
+
+        <div class="about-col">
+          <h2 class="col-title">Compétences</h2>
+          <ul class="plain-list">
+            <li>Design graphique</li>
+            <li>Création d'identité visuelles</li>
+            <li>Tournage vidéo (images, son, lumière, réalisation)</li>
+            <li>Gestion et création de contenus pour les réseaux sociaux</li>
+            <li>Veille créative</li>
+          </ul>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ══════════════════════════════════════
+       MODALE — GALERIE (grille 5 colonnes sans texte)
+  ══════════════════════════════════════ -->
+  <div class="modal" id="modal-gallery" role="dialog" aria-modal="true" tabindex="-1">
+    <button class="modal-close" type="button" data-modal="gallery">Fermer ×</button>
+
+    <div class="modal-inner modal-inner--wide">
+      <!-- Grille 5 éléments par ligne, sans texte -->
+      <div class="gallery-grid" id="gallery-grid">
+
+        <!--
+          ✏️ GALERIE — Pour chaque création, retirez "is-placeholder"
+          et placez simplement votre <img> à l'intérieur :
+          <div class="gallery-item">
+            <img src="assets/gallery/creation-01.jpg" alt="Création">
+          </div>
+        -->
+        <div class="gallery-item">
+          <img src="assets/projets/composition_affiche_sae103.jpg" alt="Création">
+        </div>
+        <div class="gallery-item">
+          <img src="assets/gallery/poster_murphy.webp" alt="Création">
+        </div>
+        <div class="gallery-item">
+          <img src="assets/gallery/pixel%20strech%20jordy.jpg" alt="Création">
+        </div>
+        <div class="gallery-item">
+          <img src="assets/gallery/Ski%20poster.jpg" alt="Création">
+        </div>
+        <div class="gallery-item">
+          <img src="assets/gallery/Affiche%20concert%2034murphy%20v2.jpg" alt="Création">
+        </div>
+        <div class="gallery-item">
+          <img src="assets/gallery/Affiche%20EWC%20M8.jpg" alt="Création">
+        </div>
+        <div class="gallery-item is-placeholder"><div class="gallery-ph-box"></div></div>
+        <div class="gallery-item is-placeholder"><div class="gallery-ph-box"></div></div>
+        <div class="gallery-item is-placeholder"><div class="gallery-ph-box"></div></div>
+        <div class="gallery-item is-placeholder"><div class="gallery-ph-box"></div></div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       MODALE — PROJETS (liste cliquable + détail)
+  ══════════════════════════════════════ -->
+  <div class="modal" id="modal-projects" role="dialog" aria-modal="true" tabindex="-1">
+    <div class="modal-actions-top">
+      <button class="project-detail-back" id="project-detail-back" type="button" aria-label="Retour à la liste des projets">← Retour</button>
+      <button class="modal-close" type="button" data-modal="projects" aria-label="Fermer les projets">Fermer ×</button>
+    </div>
+
+    <!-- Liste -->
+    <div class="modal-inner modal-inner--projects" id="projects-list-panel">
+<!--      <header class="modal-header">-->
+<!--        <h2 class="modal-title">Projets</h2>-->
+<!--        <p class="modal-subtitle">Études de cas</p>-->
+<!--      </header>-->
+
+      <div class="projects-list">
+        <!--
+          ✏️ PROJETS — Pour mettre plusieurs photos dans un projet, séparez les chemins
+          par des virgules dans data-imgs (ou data-img).
+          Pour indiquer les logiciels utilisés, listez-les dans data-logiciels :
+          data-logiciels="Photoshop, Illustrator, InDesign"
+        -->
+
+        <article class="project-item"
+          data-name="Identité Visuelle"
+          data-tags="Graphisme · Branding · Direction Artistique"
+          data-year="2026"
+          data-logiciels="Illustrator, Photoshop, InDesign"
+          data-desc="Conception d'une identité visuelle complète : logo, charte graphique, déclinaisons print et digital. Travail sur la cohérence de la marque et l'univers typographique."
+          data-img="assets/projets/Multimedialpes.jpg"
+          data-imgs="assets/projets/Multimedialpes.jpg">
+          <div class="project-thumb">
+            <img src="assets/projets/Multimedialpes.jpg">
+          </div>
+          <div class="project-info">
+            <h3 class="project-name">Identité Visuelle Festival Multimédi'alpes</h3>
+            <p class="project-tags">Project scolaire</p>
+          </div>
+          <span class="project-year">2026</span>
+          <span class="project-arrow">→</span>
+        </article>
+
+        <article class="project-item"
+          data-name="Identité Visuelle `Skade`"
+          data-tags="Graphisme · Branding · Direction Artistique"
+          data-year="2025"
+          data-logiciels="Illustrator, Photoshop"
+          data-desc="Réalisation et montage d'un projet audiovisuel de bout en bout : direction, tournage, post-production et motion design pour l'habillage graphique."
+          data-img="assets/projets/presentation_da_skade-01.jpg"
+          data-imgs="assets/projets/presentation_da_skade-01.jpg, assets/projets/presentation_da_skade-02.jpg, assets/projets/presentation_da_skade-03.jpg, assets/projets/presentation_da_skade-04.jpg, assets/projets/presentation_da_skade-05.jpg, assets/projets/presentation_da_skade-06.jpg, assets/projets/presentation_da_skade-07.jpg, assets/projets/presentation_da_skade-08.jpg, assets/projets/presentation_da_skade-09.jpg">
+          <div class="project-thumb">
+            <img src="assets/projets/presentation_da_skade-01.jpg">
+          </div>
+          <div class="project-info">
+            <h3 class="project-name">Identité Visuelle "Skade"</h3>
+            <p class="project-tags">Projet Client</p>
+          </div>
+          <span class="project-year">2025</span>
+          <span class="project-arrow">→</span>
+        </article>
+
+        <article class="project-item"
+          data-name="Affiche `Censure` Galilée"
+          data-tags="Graphisme · Art plastique"
+          data-year="2025"
+          data-logiciels="Photoshop, Art plastique"
+          data-desc="Pour illustrer la censure, j’ai choisi l'affaire Galilée : au 17e siècle, l’Église l'a forcé à renier l'héliocentrisme. Sur mon affiche, la Terre au-dessus de sa tête symbolise cette vérité scientifique interdite.
+Graphiquement, j’ai évité un rendu lisse pour traduire le danger. J’ai dessiné des éléments à la craie, puis scannés et détourés, pour créer une texture brute et abîmée. Le contraste entre le noir et blanc et le rouge vif renforce cette idée d'alerte et d'agression.
+Enfin, la typographie oppose deux forces : en haut, la citation manuscrite « Et pourtant, elle tourne ! » incarne la raison calme ; en bas, le mot « CENSURE » s’impose en grand à la craie grasse rouge."
+          data-img=""
+          data-imgs="assets/projets/composition_affiche_sae103.jpg">
+          <div class="project-thumb">
+            <img src="assets/projets/composition_affiche_sae103_vignette.jpg">
+          </div>
+          <div class="project-info">
+            <h3 class="project-name">Affiche "Censure" Galilée</h3>
+            <p class="project-tags">Projet scolaire</p>
+          </div>
+          <span class="project-year">2025</span>
+          <span class="project-arrow">→</span>
+        </article>
+
+        <article class="project-item"
+          data-name="Direction artistique rap"
+          data-tags="Graphisme · Art plastique · Identité Visuelle"
+          data-year="2023"
+          data-logiciels="Photoshop, Art plastique"
+          data-desc="Création d'une identité visuelle grace à des technique d'art plastique, aquarelles, feutres, crayons de couleurs."
+          data-img=""
+          data-imgs="assets/projets/dero_1.jpg, assets/projets/dero_2.jpg, assets/projets/dero_3.jpg, assets/projets/dero_4.jpg, assets/projets/dero_5.jpg">
+          <div class="project-thumb">
+            <img src="assets/projets/dero_1.jpg">
+          </div>
+          <div class="project-info">
+            <h3 class="project-name">Direction artistique rap</h3>
+            <p class="project-tags">Projet client</p>
+          </div>
+          <span class="project-year">2026</span>
+          <span class="project-arrow">→</span>
+        </article>
+
+        <article class="project-item"
+                 data-name="Newletter UGA"
+                 data-tags="UI/UX Design"
+                 data-year="2025"
+                 data-logiciels="Figma"
+                 data-desc="Création d'une newsletter fictive, respectant la charte graphique, pour mettre en avant l'UGA sur un mois de l'année."
+                 data-img=""
+                 data-imgs="assets/projets/Rendu%20Newslettre.jpg">
+          <div class="project-thumb">
+            <img src="assets/projets/Newsletter_cover.jpg">
+          </div>
+          <div class="project-info">
+            <h3 class="project-name">Newsletter UGA</h3>
+            <p class="project-tags">Projet Scolaire</p>
+          </div>
+          <span class="project-year">2025</span>
+          <span class="project-arrow">→</span>
+        </article>
+
+      </div>
+    </div>
+
+    <!-- Panneau détail -->
+    <div class="project-detail" id="project-detail">
+      <div class="project-detail-inner">
+        <div class="project-detail-img-wrap">
+          <div class="project-detail-gallery" id="project-detail-gallery"></div>
+          <div class="project-detail-ph-box" id="project-detail-ph-box">
+            <span>+ images du projet</span>
+          </div>
+        </div>
+        <div class="project-detail-info">
+          <span class="project-detail-num-label" id="project-detail-num">01</span>
+          <h3 class="project-detail-name" id="project-detail-name"></h3>
+          <p class="project-detail-tags" id="project-detail-tags"></p>
+          <p class="project-detail-year" id="project-detail-year"></p>
+          <p class="project-detail-desc" id="project-detail-desc"></p>
+          <div class="project-detail-tools" id="project-detail-tools">
+            <span class="project-detail-tools-label">Logiciels utilisés</span>
+            <ul class="project-detail-tools-list" id="project-detail-tools-list"></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ══════════════════════════════════════
+       MODALE — CONTACT
+  ══════════════════════════════════════ -->
+  <div class="modal modal--center" id="modal-contact" role="dialog" aria-modal="true" tabindex="-1">
+    <button class="modal-close" type="button" data-modal="contact">Fermer ×</button>
+    <div class="modal-inner">
+<!--      <header class="modal-header modal-header&#45;&#45;center">-->
+<!--        <h2 class="modal-title">Contact</h2>-->
+<!--        <p class="modal-subtitle">N'hésitez pas à me contacter !</p>-->
+<!--      </header>-->
+      <div class="contact-block">
+        <p class="contact-label">E-mail</p>
+        <p class="contact-value copyable" data-copy="maelrousset04@gmail.com">
+          maelrousset04@gmail.com
+        </p>
+        <p class="contact-label">Localisation</p>
+        <p class="contact-value">Grenoble, France</p>
+        <p class="contact-label">Disponibilité</p>
+        <p class="contact-value">Recherche de satge du 25 janvier au 25 avril 2026</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       MODALE — SOCIAL
+  ══════════════════════════════════════ -->
+  <div class="modal modal--center" id="modal-social" role="dialog" aria-modal="true" tabindex="-1">
+    <button class="modal-close" type="button" data-modal="social">Fermer ×</button>
+    <div class="modal-inner">
+<!--      <header class="modal-header modal-header&#45;&#45;center">-->
+<!--        <h2 class="modal-title">Social</h2>-->
+<!--        <p class="modal-subtitle">Retrouvez mon travail en ligne</p>-->
+<!--      </header>-->
+      <div class="social-links">
+        <a href="https://www.behance.net/swetzydzn" target="_blank" rel="noopener noreferrer" class="social-link">
+          Behance <span class="arrow">↗</span>
+        </a>
+        <a href="https://www.instagram.com/swetzydzn/" target="_blank" rel="noopener noreferrer" class="social-link">
+          Instagram <span class="arrow">↗</span>
+        </a>
+        <a href="https://www.linkedin.com/in/ma%C3%ABl-rousset-77017944b/" target="_blank" rel="noopener noreferrer" class="social-link">
+          Linkedin <span class="arrow">↗</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" tabindex="-1">
+    <button class="lightbox-close" id="lightbox-close" type="button">×</button>
+    <figure class="lightbox-figure">
+      <img src="" alt="" id="lightbox-img">
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
